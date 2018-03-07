@@ -20,7 +20,7 @@ miniconda3/          # anaconda environment
 ```
 
 I added the function
-```
+```bash
 function add_miniconda () {
    echo ">> adding miniconda3 to PATH"
    # added by Miniconda3 installer
@@ -31,14 +31,14 @@ to `.bashrc` so that I can add the miniconda environment on demand.
 
 # Python environment
 I installed miniconda3. It is not enabled by default so to get started do
-```
+```bash
 add_miniconda
 source activate benchmark
 ```
 and work in the *benchmark* environment.
 
 # Run benchmark
-```
+```bash
 asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" 2>&1 | tee asv_log.txt
 ```
 We are running the benchmarks since release 0.11.0 because the transition from 0.10 to 0.11 broke so many things in the API that it is too painful to write the performance tests to also cater to the pre-0.11.0 code. (At least for now.)
