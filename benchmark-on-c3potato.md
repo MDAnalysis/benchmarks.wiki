@@ -38,7 +38,9 @@ source activate benchmark
 and work in the *benchmark* environment.
 
 # Run benchmark
+Benchmarks take a long time so run in `byobu`. 
 ```bash
+cd ~/MDA/repositories/mdanalysis/benchmarks
 asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" 2>&1 | tee asv_log.txt
 ```
 We are running the benchmarks since release 0.11.0 because the transition from 0.10 to 0.11 broke so many things in the API that it is too painful to write the performance tests to also cater to the pre-0.11.0 code. (At least for now.)
