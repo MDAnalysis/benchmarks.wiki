@@ -66,3 +66,5 @@ asv publish     # might be superfluous
 asv gh-pages --no-push
 git push origin +gh-pages
 ```
+
+Check the output on https://www.mdanalysis.org/benchmarks/.
