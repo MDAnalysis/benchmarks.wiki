@@ -45,6 +45,16 @@ asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" 
 ```
 We are running the benchmarks since release 0.11.0 because the transition from 0.10 to 0.11 broke so many things in the API that it is too painful to write the performance tests to also cater to the pre-0.11.0 code. (At least for now.)
 
+# Store results
+The results are stored in the git repository https://github.com/MDAnalysis/benchmarks/ in the *master* branch.
+```bash
+cd benchmarking/benchmarks
+asv publish  
+git add results/
+git commit -m 'updated benchmarks'
+git push
+```
+
 # Process and publish results
 
 We want to create html pages of the results and push it to the gh-pages branch of the  *MDAnalysis/benchmarks* repo. In principle `asv gh-pages` should do this automatically. In practice it fails for this set up with a cryptic failure at the push step ("asv.util.ProcessError: Command '/usr/bin/git push origin gh-pages' returned non-zero exit status 1").
