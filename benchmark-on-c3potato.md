@@ -45,6 +45,18 @@ asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" 
 ```
 We are running the benchmarks since release 0.11.0 because the transition from 0.10 to 0.11 broke so many things in the API that it is too painful to write the performance tests to also cater to the pre-0.11.0 code. (At least for now.)
 
+## Only code changes
+Re-run benchmarks from the last release (instead of release 0.11.0), e.g.
+```bash
+asv run --config asv_c3potato.conf.json -e -j 4 "release-0.18.0..HEAD --merges"
+```
+
+## New benchmarks
+Just run the new benchmark `NAME` from the beginning
+```bash
+asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" --bench NAME
+```
+
 # Store results
 The results are stored in the git repository https://github.com/MDAnalysis/benchmarks/ in the *master* branch.
 ```bash
