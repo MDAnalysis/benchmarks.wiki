@@ -1,5 +1,7 @@
 Benchmarking MDAnalysis with [asv](http://asv.readthedocs.io/). The individual tests are in [mdanalysis/benchmarks/](https://github.com/MDAnalysis/mdanalysis/blob/develop/benchmarks/)
 
+At the moment, benchmarks are ran manually by @orbeckst but really anyone is free to run them on their favorite machine and contribute them to the benchmark repository. They will be made available under the name of your machine alongside all other benchmarks.
+
 # Results
 Results from benchmarks are published at https://www.mdanalysis.org/benchmarks/ and are stored in the GitHub repository [MDAnalysis/benchmarks](https://github.com/MDAnalysis/benchmarks).
 
