@@ -14,6 +14,14 @@ Run the script [benchmarks/script/cron.sh](https://github.com/MDAnalysis/benchma
 - push the results to the benchmarks repo
 - push the updated html pages to be displayed as https://www.mdanalysis.org/benchmarks/
 
+Create the crontab entry (`crontab -e`) to run 3:30am (AZ time, 10:30am GMT) every day.
+```
+# MDAnalysis automated benchmarks
+# see https://github.com/MDAnalysis/benchmarks/wiki/automated-benchmark
+30 3 * * * $HOME/benchmarking/benchmarks/scripts/cron.sh
+```
+Depending on the amount of new commits/added benchmarks, results on the website https://www.mdanalysis.org/benchmarks/ should update a few minutes or hours later.
+
 ## Manual execution
 The `cron.sh` script can also be run manually:
 ```bash
