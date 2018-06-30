@@ -7,4 +7,4 @@ Results from benchmarks are published at https://www.mdanalysis.org/benchmarks/ 
 
 # Documentation
 * main guide: [mdanalysis/benchmarks/README.rst](https://github.com/MDAnalysis/mdanalysis/blob/develop/benchmarks/README.rst)
-* [[benchmark on c3potato]]
+* [[benchmark on c3potato]] and [[automated benchmark]]
