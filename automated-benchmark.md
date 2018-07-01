@@ -18,7 +18,7 @@ Create the crontab entry (`crontab -e`) to run 3:30am (AZ time, 10:30am GMT) eve
 ```
 # MDAnalysis automated benchmarks
 # see https://github.com/MDAnalysis/benchmarks/wiki/automated-benchmark
-30 3 * * * $HOME/benchmarking/benchmarks/scripts/cron.sh
+30 3 * * * $HOME/MDA/benchmarking/benchmarks/scripts/cron.sh
 ```
 Depending on the amount of new commits/added benchmarks, results on the website https://www.mdanalysis.org/benchmarks/ should update a few minutes or hours later.
 
