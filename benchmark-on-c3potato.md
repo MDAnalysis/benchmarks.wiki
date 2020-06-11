@@ -38,12 +38,29 @@ source activate benchmark
 and work in the *benchmark* environment.
 
 # Run benchmark
+## Python 2.7
 Benchmarks take a long time so run in `byobu`. 
 ```bash
 cd ~/MDA/repositories/mdanalysis/benchmarks
 asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" 2>&1 | tee asv_log.txt
 ```
 We are running the benchmarks since release 0.11.0 because the transition from 0.10 to 0.11 broke so many things in the API that it is too painful to write the performance tests to also cater to the pre-0.11.0 code. (At least for now.)
+
+## Python 3.6
+Starting with the development after 1.0, Python 2.7 support was dropped (June 2020). Benchmarks should run under Python 3 (currently, Python 3.6 – see [MDAnalysis/benchmarks#9](https://github.com/MDAnalysis/benchmarks/issues/9) and [MDAnalysis/mdanalysis#2747](https://github.com/MDAnalysis/mdanalysis/issues/2747)). 
+
+(Also run with newer version of ASV, 0.4.2 instead of a 0.3.0-dev+patch.)
+
+* change build matrix from 2.7 to 3.6 
+* only build history from release 0.17.0 onwards (first full Py 3 support)
+
+Build initial history:
+```
+asv run --config asv_c3potato.conf.json -e -j 4 "release-0.17.0..HEAD --merges" 2>&1 | tee asv_36_log_0.txt
+```
+
+TODO: currently failing as numpy is missing from the build environment
+
 
 ## Only code changes
 Re-run benchmarks from the last release (instead of release 0.11.0), e.g.
