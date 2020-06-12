@@ -59,7 +59,8 @@ Notes:
 * Tests failed, saying that to build mdanalysis, numpy was required. This was odd because numpy is in the matrix of dependencies and is conda-installed in the iitial asv environment. However, it seems that asv created the initial conda environment in a broken state where numpy would not load: `>>> import numpy` failed, indicating some linking error and sent me to [Troubleshooting ImportError](https://numpy.org/devdocs/user/troubleshooting-importerror.html). I manually activated the env, ran `conda update --all` and `conda remove --force mdanalysis`. The update fixed the import issue. (Note that mdanalysis gets installed with mdanalysistests but is typically removed by asv with `pip uninstall mdanalysis` although I am not sure how well this works on a conda package so I did it explicitly at the conda level. The test package is needed for trajectory data.)  Note sure if the numpy issue was a glitch or a more general problem. An initial test run `asv run --config asv_c3potato.conf.json --bench GROReadBench -v b468e574146f139f798b685db19740f5c3f58e95..3da643f37bec7ca28a8807f0948e2de3fce79014` is working.
 
 
-Build initial history (started 2020-06-12):
+Build initial history (started 2020-06-12: *Running 8502 total benchmarks (109 commits * 1 environments * 78 benchmarks)
+*):
 ```
 asv run --config asv_c3potato.conf.json -e -j 4 "release-0.17.0..HEAD --merges" 2>&1 | tee asv_36_log_0.txt
 ```
