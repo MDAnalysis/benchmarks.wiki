@@ -49,10 +49,15 @@ We are running the benchmarks since release 0.11.0 because the transition from 0
 ## Python 3.6
 Starting with the development after 1.0, Python 2.7 support was dropped (June 2020). Benchmarks should run under Python 3 (currently, Python 3.6 – see [MDAnalysis/benchmarks#9](https://github.com/MDAnalysis/benchmarks/issues/9) and [MDAnalysis/mdanalysis#2747](https://github.com/MDAnalysis/mdanalysis/issues/2747)). 
 
-(Also run with newer version of ASV, 0.4.2 instead of a 0.3.0-dev+patch.)
 
 * change build matrix from 2.7 to 3.6 
 * only build history from release 0.17.0 onwards (first full Py 3 support)
+* use asv 0.4.2 from conda (instead of pre-0.3.0+Tyler's patch)
+
+Notes: 
+* asv >0.3.0 (release) did not work with my version of git 2.1.4 as it wants the `git name-rev --exclude option` and `--exclude` is only present in later versions of git; our patched version of asv didn't require new git. Because updating git is not possible in the distribution, I am installing it via conda and can now use asv 0.4.2. 
+* Tests failed, saying that to build mdanalysis, numpy was required. This was odd because numpy is in the matrix of dependencies and is conda-installed in the iitial asv environment. However, it seems that asv created the initial conda environment in a broken state where numpy would not load: `>>> import numpy` failed, indicating some linking error and sent me to [Troubleshooting ImportError](https://numpy.org/devdocs/user/troubleshooting-importerror.html). I manually activated the env, ran `conda update --all` and `conda remove --force mdanalysis`. The update fixed the import issue. (Note that mdanalysis gets installed with mdanalysistests but is typically removed by asv with `pip uninstall mdanalysis` although I am not sure how well this works on a conda package so I did it explicitly at the conda level. The test package is needed for trajectory data.)  Note sure if the numpy issue was a glitch or a more general problem. An initial test run `asv run --config asv_c3potato.conf.json --bench GROReadBench -v b468e574146f139f798b685db19740f5c3f58e95..3da643f37bec7ca28a8807f0948e2de3fce79014` is working.
+
 
 Build initial history:
 ```
