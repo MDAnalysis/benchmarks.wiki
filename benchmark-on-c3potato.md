@@ -1,7 +1,7 @@
 Notes on how to run the benchmarks on c3potato.
 
 # Set up
-Ideally, I would like to run asv from outside the source tree. However, that ran into some issues, possibly related to the non-standard set up of the MDAnalysis/mdanalysis repo (we need to use the new feature in the JSON file `"repo_subdir":"package"` from merged [asv PR 611](https://github.com/airspeed-velocity/asv/pull/611) so that we can use `package/setup.py`); this feature is available in asv >= 0.3.0. At the moment I run the benchmarks from inside the checked out repo (in the benchmarks directory) and store the results and environments elsewhere. This allows making the results a separate repo without fear of interference or having to use git subrepositories. 
+Ideally, I would like to run asv from outside the source tree. However, that ran into some issues, possibly related to the non-standard set up of the MDAnalysis/mdanalysis repo (we need to use the new feature in the JSON file `"repo_subdir":"package"` from merged [asv PR 611](https://github.com/airspeed-velocity/asv/pull/611) so that we can use `package/setup.py`); this feature is available in asv >= 0.3.0 (we currently run 0.4.2). At the moment I run the benchmarks from inside the checked out repo (in the benchmarks directory) and store the results and environments elsewhere. This allows making the results a separate repo without fear of interference or having to use git subrepositories. 
 
 ```
 benchmarking/
@@ -38,13 +38,7 @@ source activate benchmark
 and work in the *benchmark* environment.
 
 # Run benchmark
-## Python 2.7
 Benchmarks take a long time so run in `byobu`. 
-```bash
-cd ~/MDA/repositories/mdanalysis/benchmarks
-asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" 2>&1 | tee asv_log.txt
-```
-We are running the benchmarks since release 0.11.0 because the transition from 0.10 to 0.11 broke so many things in the API that it is too painful to write the performance tests to also cater to the pre-0.11.0 code. (At least for now.)
 
 ## Python 3.6
 Starting with the development after 1.0, Python 2.7 support was dropped (June 2020). Benchmarks should run under Python 3 (currently, Python 3.6 – see [MDAnalysis/benchmarks#9](https://github.com/MDAnalysis/benchmarks/issues/9) and [MDAnalysis/mdanalysis#2747](https://github.com/MDAnalysis/mdanalysis/issues/2747)). 
@@ -65,17 +59,25 @@ Build initial history (started 2020-06-12: *Running 8502 total benchmarks (109 c
 asv run --config asv_c3potato.conf.json -e -j 4 "release-0.17.0..HEAD --merges" 2>&1 | tee asv_36_log_0.txt
 ```
 
+## Python 2.7
+The Python 2.7 benchmarks were retired with 1.0 but the data are still present. The following is kept for historical reasons.
+```bash
+cd ~/MDA/repositories/mdanalysis/benchmarks
+asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" 2>&1 | tee asv_log.txt
+```
+We are running the benchmarks since release 0.11.0 because the transition from 0.10 to 0.11 broke so many things in the API that it is too painful to write the performance tests to also cater to the pre-0.11.0 code. (At least for now.)
+
 
 ## Only code changes
-Re-run benchmarks from the last release (instead of release 0.11.0), e.g.
+Re-run benchmarks from the last release (instead of release 0.18.0), e.g.
 ```bash
-asv run --config asv_c3potato.conf.json -e -j 4 "release-0.18.0..HEAD --merges"
+asv run --config asv_c3potato.conf.json -e -j 4 "release-1.0.0..HEAD --merges"
 ```
 
 ## New benchmarks
 Just run the new benchmark `NAME` from the beginning
 ```bash
-asv run --config asv_c3potato.conf.json -e -j 4 "release-0.11.0..HEAD --merges" --bench NAME
+asv run --config asv_c3potato.conf.json -e -j 4 "release-0.18.0..HEAD --merges" --bench NAME
 ```
 
 # Store results
