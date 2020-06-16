@@ -8,9 +8,9 @@ git remote set-url origin https://orbeckst:123456...wxyz@github.com/MDAnalysis/b
 Thus, using `git` locally in this repo will allow push/pull.
 
 ## Cron job
-Run the script [benchmarks/script/cron.sh](https://github.com/MDAnalysis/benchmarks/blob/master/scripts/cron.sh) every night: It will
+Run the script [benchmarks/script/cron.sh](https://github.com/MDAnalysis/benchmarks/blob/master/scripts/cron.sh) every night (see [#9](https://github.com/MDAnalysis/benchmarks/issues/9) for notes on changing from 2.7 to 3.6): It will
 - benchmark the latest NEW commits (all of them)
-- benchmark any missing merge commits since release-0.11.0
+- benchmark any missing merge commits since release-0.17.0 (using Python 3.6) (The old Python 2.7 benchmark cron job benchmarked any missing merge commits since release-0.11.0 up to release 1.0).
 - push the results to the benchmarks repo
 - push the updated html pages to be displayed as https://www.mdanalysis.org/benchmarks/
 
