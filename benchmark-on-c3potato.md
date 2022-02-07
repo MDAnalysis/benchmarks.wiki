@@ -40,8 +40,13 @@ and work in the *benchmark* environment.
 # Run benchmark
 Benchmarks take a long time so run in `byobu`. 
 
+## Python 3.8
+Since MDAnalysis 2.0 we only support Python ≥3.7. The benchmark matrix was changed to run all benchmarks in a Python 3.8 environment (see [MDAnalysis/benchmarks#11](https://github.com/MDAnalysis/benchmarks/issues/11)).
+
+The history (merge commits only) was re-run up to release-1.0.1 so that we have a comparison between 3.6 and 3.8.
+
 ## Python 3.6
-Starting with the development after 1.0, Python 2.7 support was dropped (June 2020). Benchmarks should run under Python 3 (currently, Python 3.6 – see [MDAnalysis/benchmarks#9](https://github.com/MDAnalysis/benchmarks/issues/9) and [MDAnalysis/mdanalysis#2747](https://github.com/MDAnalysis/mdanalysis/issues/2747)). 
+Starting with the development after 1.0, Python 2.7 support was dropped (June 2020). Benchmarks should run under Python 3 (currently, Python 3.6 – see [MDAnalysis/benchmarks#](https://github.com/MDAnalysis/benchmarks/issues/9) and [MDAnalysis/mdanalysis#2747](https://github.com/MDAnalysis/mdanalysis/issues/2747)). 
 
 
 * change build matrix from 2.7 to 3.6 
