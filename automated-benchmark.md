@@ -10,7 +10,7 @@ The following Python versions have been benchmarked. The start and stop are git 
 |    3.6 | release-0.17.0 | release-2.0.0-beta |
 |    2.7 | release-0.11.0 | release-1.0.0^     |
 
-"release-1.0.0^" means "commits up to release-1.0.0". 
+"release-1.0.0^" means "commits up to but not including release-1.0.0". 
 
 ## Access
 In order to push to the benchmark repository, I [created a personal OAuth token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) for this purpose; in the following I use `123456...wxyz` to symbolize the secret token. The [benchmarks](https://github.com/MDAnalysis/benchmarks) repo exists on c3potato:
