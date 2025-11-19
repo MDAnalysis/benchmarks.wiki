@@ -16,7 +16,7 @@ repositories/
        benchmarks/   # asv benchmark files; benchmarks are run in this directory
        package/      # source code including setup.py
        testsuite/    # unit tests
-miniconda3/          # anaconda environment
+miniforge3/          # anaconda environment
 ```
 
 I added the function `activate_miniforge`  to `.bashrc` so that I can add the microforge environment on demand.
