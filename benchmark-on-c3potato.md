@@ -1,7 +1,7 @@
 Notes on how to run the benchmarks on c3potato.
 
 # Set up
-Ideally, I would like to run asv from outside the source tree. However, that ran into some issues, possibly related to the non-standard set up of the MDAnalysis/mdanalysis repo (we need to use the new feature in the JSON file `"repo_subdir":"package"` from merged [asv PR 611](https://github.com/airspeed-velocity/asv/pull/611) so that we can use `package/setup.py`); this feature is available in asv >= 0.3.0 (we currently run 0.6.5 in a Python 3.13.8 microforge environment). At the moment I run the benchmarks from inside the checked out repo (in the benchmarks directory) and store the results and environments elsewhere. This allows making the results a separate repo without fear of interference or having to use git subrepositories. 
+Ideally, I would like to run asv from outside the source tree. However, that ran into some issues, possibly related to the non-standard set up of the MDAnalysis/mdanalysis repo (we need to use the new feature in the JSON file `"repo_subdir":"package"` from merged [asv PR 611](https://github.com/airspeed-velocity/asv/pull/611) so that we can use `package/setup.py`); this feature is available in asv >= 0.3.0 (we currently run 0.6.5 in a Python 3.13.8 miniforge environment). At the moment I run the benchmarks from inside the checked out repo (in the benchmarks directory) and store the results and environments elsewhere. This allows making the results a separate repo without fear of interference or having to use git subrepositories. 
 
 ```
 benchmarking/
