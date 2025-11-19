@@ -1,4 +1,4 @@
-Automated benchmarks run as a cron job on c3potato (see [[benchmark on c3potato]] for details for the setup) and nightly update https://www.mdanalysis.org/benchmarks/ .
+Automated benchmarks run as a cron job on c3potato (see [[benchmark on c3potato]] for details for the setup, see [scripts/cron.sh](https://github.com/MDAnalysis/benchmarks/blob/master/scripts/cron.sh) for the script run through cron) and nightly update https://www.mdanalysis.org/benchmarks/ .
 
 ## Benchmarked Python versions
 
@@ -6,8 +6,9 @@ The following Python versions have been benchmarked. The start and stop are git 
 
 | Python | start          |  stop              |
 |--------|----------------|--------------------|
-|    3.8 | release-1.0.1  | HEAD               |
-|    3.6 | release-0.17.0 | release-2.0.0-beta |
+|   3.11 | release-2.4.0  | HEAD               |
+|    3.8 | release-1.0.1  | release-2.4.0^     |
+|    3.6 | release-0.17.0 | release-2.0.0-beta^|
 |    2.7 | release-0.11.0 | release-1.0.0^     |
 
 "release-1.0.0^" means "commits up to but not including release-1.0.0". 
