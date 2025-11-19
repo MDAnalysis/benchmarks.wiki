@@ -22,15 +22,18 @@ miniconda3/          # anaconda environment
 I added the function `activate_miniforge`  to `.bashrc` so that I can add the microforge environment on demand.
 
 # Python environment
-I installed microforge. It is not enabled by default so to get started do
+I installed miniforge. It is not enabled by default so to get started do
 ```bash
-activate_microforge
+activate_miniforge
 mamba activate benchmark
 ```
 and work in the *benchmark* environment.
 
 # Run benchmark
 Benchmarks take a long time so run in `byobu`. 
+
+## Python 3.11
+Since MDAnalysis 2.5.0, only Python ≥ 3.9 is supported. Since MDAnalysis 2.10.0, only Python 3.11 is supported so (since ~2.4.0) we switched to executing under Python 3.11.
 
 ## Python 3.8
 Since MDAnalysis 2.0 we only support Python ≥3.7. The benchmark matrix was changed to run all benchmarks in a Python 3.8 environment (see [MDAnalysis/benchmarks#11](https://github.com/MDAnalysis/benchmarks/issues/11)).
