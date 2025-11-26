@@ -32,6 +32,9 @@ and work in the *benchmark* environment.
 # Run benchmark
 Benchmarks take a long time so run in `byobu`. 
 
+## Python 3.14
+Since MDAnalysis 2.10.0, Python 3.14 is also supported so we are benchmarking both 3.11 and 3.14.
+
 ## Python 3.11
 Since MDAnalysis 2.5.0, only Python ≥ 3.9 is supported. Since MDAnalysis 2.10.0, only Python 3.11 is supported so (since ~2.4.0) we switched to executing under Python 3.11.
 
